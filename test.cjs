@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict')
+const run=require('./engine.js')
+const result=run("SOL,14\nBONK,-8\nSOL,-5\nJUP,20",null)
+assert.ok(result.length)
+assert.throws(()=>run(''))
+assert.equal(result[1][1],21);assert.equal(result[3][1],13)
